@@ -2,11 +2,11 @@ import { useEffect, useState } from 'react';
 import { Form, Input, message, Switch } from 'antd';
 
 import { getEnvConfigDataAPI, updateEnvConfigDataAPI } from '@/api/config';
-import { Config, HcaptchaEnvValue } from '@/types/app/config';
+import { Config, TurnstileEnvValue } from '@/types/app/config';
 import type { InitStepFormProps } from '../types';
 
 export default function SecurityConfigForm({ onSuccess }: InitStepFormProps) {
-  const [form] = Form.useForm<HcaptchaEnvValue>();
+  const [form] = Form.useForm<TurnstileEnvValue>();
   const [row, setRow] = useState<Config>();
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -16,9 +16,9 @@ export default function SecurityConfigForm({ onSuccess }: InitStepFormProps) {
     const loadHcaptchaConfig = async () => {
       setLoading(true);
       try {
-        const { data } = await getEnvConfigDataAPI('hcaptcha_key');
+    const { data } = await getEnvConfigDataAPI('turnstile_key');
         setRow(data);
-        const value = data?.value as HcaptchaEnvValue | undefined;
+    const value = data?.value as TurnstileEnvValue | undefined;
         // 老数据没有 enabled 字段：配置过站点密钥即视为开启，与后端兼容逻辑一致
         form.setFieldsValue({
           enabled: value?.enabled ?? !!value?.key,
@@ -68,7 +68,7 @@ export default function SecurityConfigForm({ onSuccess }: InitStepFormProps) {
         name="enabled"
         label={<span className="w-full">启用人机验证</span>}
         valuePropName="checked"
-        extra="开启后登录、评论、留言、友链申请等接口将强制 hCaptcha 校验，博客前端同步显示验证码；关闭则完全停用"
+          extra="开启后管理端登录使用 Cloudflare Turnstile 验证；公开互动不强制验证"
       >
         <Switch />
       </Form.Item>

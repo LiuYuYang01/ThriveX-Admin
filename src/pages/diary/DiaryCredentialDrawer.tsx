@@ -156,7 +156,7 @@ export default function DiaryCredentialDrawer({
                   className="rounded-2xl border border-slate-200/80 bg-white px-4 py-3.5 dark:border-strokedark dark:bg-boxdark"
                 >
                   {draft ? (
-                    <div className="space-y-2.5">
+                    <div className="space-y-2.5!">
                       <Input
                         value={draft.question}
                         onChange={(e) => setEditing({ ...draft, question: e.target.value })}
@@ -171,7 +171,6 @@ export default function DiaryCredentialDrawer({
                       />
                       <div className="flex items-center justify-end gap-2 pt-0.5">
                         <Button
-                          size="small"
                           icon={<FiX size={13} />}
                           className="cursor-pointer"
                           onClick={() => setEditing(null)}
@@ -179,7 +178,6 @@ export default function DiaryCredentialDrawer({
                           取消
                         </Button>
                         <Button
-                          size="small"
                           type="primary"
                           loading={saving}
                           icon={<FiCheck size={13} />}
