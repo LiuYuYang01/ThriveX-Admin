@@ -13,6 +13,7 @@ import Web from '@/pages/web';
 import Swiper from '@/pages/swiper';
 import Footprint from '@/pages/footprint';
 import Milestone from '@/pages/milestone';
+import Equipment from '@/pages/equipment';
 import SystemConfig from '@/pages/setup/system';
 import ThirdPartyConfig from '@/pages/setup/third_party';
 import File from '@/pages/file';
@@ -57,6 +58,7 @@ const componentMap: Record<string, React.ReactNode> = {
   '/swiper': <Swiper />,
   '/footprint': <Footprint />,
   '/milestone': <Milestone />,
+  '/equipment': <Equipment />,
   '/setup/system': <SystemConfig />,
   '/setup/third_party': <ThirdPartyConfig />,
   '/file': <File />,

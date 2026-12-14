@@ -38,6 +38,9 @@ const CONFIG_DESC_MAP: Record<string, string> = {
   equipment: '开发设备、常用软件与生产力工具清单',
 };
 
+// 已迁移为独立管理模块的配置项（我的设备 → 设备管理页面），不再在这里展示旧 JSON
+const LEGACY_PAGE_CONFIG_NAMES = ['equipment'];
+
 const getConfigDesc = (name: string) => {
   const key = name.toLowerCase();
   return CONFIG_DESC_MAP[key] || '页面数据配置';
@@ -64,10 +67,11 @@ export default () => {
 
     try {
       const { data: list } = await getPageConfigListAPI();
-      setData(list);
-      const shouldResetActive = !list.some((item) => Number(item.id) === activeId);
+      const visibleList = (list ?? []).filter((item) => !LEGACY_PAGE_CONFIG_NAMES.includes(item.name));
+      setData(visibleList);
+      const shouldResetActive = !visibleList.some((item) => Number(item.id) === activeId);
       if (shouldResetActive) {
-        setActiveId(list.length ? Number(list[0].id) : null);
+        setActiveId(visibleList.length ? Number(visibleList[0].id) : null);
       }
       isFirstLoadRef.current = false;
     } catch (e) {

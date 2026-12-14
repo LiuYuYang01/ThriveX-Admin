@@ -1,4 +1,4 @@
-import { BiEditAlt, BiFolderOpen, BiHomeSmile, BiSliderAlt, BiCategoryAlt, BiBug, BiBook, BiBookOpen, BiTrash, BiChip, BiMessageSquareDetail, BiCommentDetail, BiGlobe, BiImage, BiMapPin, BiCog, BiPlug, BiStar, BiHistory, BiData } from 'react-icons/bi';
+import { BiEditAlt, BiFolderOpen, BiHomeSmile, BiSliderAlt, BiCategoryAlt, BiBug, BiBook, BiBookOpen, BiTrash, BiChip, BiMessageSquareDetail, BiCommentDetail, BiGlobe, BiImage, BiMapPin, BiCog, BiPlug, BiStar, BiHistory, BiData, BiWrench } from 'react-icons/bi';
 import { FiActivity } from 'react-icons/fi';
 import { TbBrandAirtable, TbWriting } from 'react-icons/tb';
 import { FaRegComments, FaInstagram } from 'react-icons/fa';
@@ -64,6 +64,7 @@ export const sidebarRoutes: RouteGroupConfig[] = [
           { path: '/swiper', name: '轮播图管理', icon: <BiImage className="text-base" /> },
           { path: '/footprint', name: '足迹管理', icon: <BiMapPin className="text-base" /> },
           { path: '/milestone', name: '里程碑管理', icon: <BiStar className="text-base" /> },
+          { path: '/equipment', name: '设备管理', icon: <BiWrench className="text-base" /> },
           { path: '/page_config', name: '页面配置', icon: <BiCog className="text-base" /> },
         ],
       },
