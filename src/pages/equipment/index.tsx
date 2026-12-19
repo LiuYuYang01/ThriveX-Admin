@@ -324,7 +324,7 @@ export default function EquipmentPage() {
         </div>
       </Title>
 
-      <div className="grid min-h-0 flex-1 grid-cols-1 gap-y-2 lg:grid-cols-12">
+      <div className="grid min-h-0 flex-1 grid-cols-1 gap-y-2 lg:grid-cols-12 space-x-2">
         {/* 左侧：分组列表 */}
         <aside className="flex min-h-0 flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white lg:col-span-3 dark:border-strokedark dark:bg-boxdark">
           <div className="flex shrink-0 items-center justify-between border-b border-slate-100 px-4 py-3 dark:border-strokedark">
